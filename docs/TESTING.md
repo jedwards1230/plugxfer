@@ -23,6 +23,17 @@ suite, and a production build. The suite contains:
 
 Tests use only local fixtures and never execute plugin content.
 
+To run CI's separate lint and vulnerability checks locally, install the
+versions pinned in the [CI workflow](../.github/workflows/ci.yml), then run:
+
+```bash
+golangci-lint run ./...
+govulncheck ./...
+```
+
+CI additionally verifies module integrity and a clean tidy diff, reports test
+coverage, and smoke-tests the built CLI with `--version` and `--help`.
+
 ## Reference plugins
 
 Build the binary, then point the integration script at any directory containing
@@ -47,7 +58,7 @@ new commit and review changed reports before updating the workflow SHA.
 
 | Workflow | Triggers | Purpose |
 |---|---|---|
-| `CI` | pull request, `main`, manual | module integrity, format, vet, race tests, coverage summary, build/smoke, govulncheck |
+| `CI` | pull request, `main`, manual | module integrity, format, vet, race tests, coverage summary, build/smoke, golangci-lint, govulncheck |
 | `CodeQL` | pull request, `main`, weekly, manual | Go security analysis |
 | `Reference plugins` | pull request, weekly, manual | pinned upstream check, conversion, and round trip |
 | `Release` | signed `vX.Y.Z` tag | retest, five static archives, SHA-256 checksums, GitHub release |

@@ -26,12 +26,16 @@ make test
 # Build
 make build
 
-# Run the full local CI suite
+# Run formatting, module tidy, vet, race tests, and build
 make check
 
 # Run golden, integration, round-trip, and CLI subprocess tests
 go test -race ./...
 ```
+
+CI also runs `golangci-lint run ./...` and `govulncheck ./...` as separate
+jobs; neither is part of `make check`. See [Testing](docs/TESTING.md) for the
+CI matrix, pinned tool versions, and reference-plugin checks.
 
 ## Documentation
 
